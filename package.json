@@ -1,0 +1,36 @@
+{
+  "name": "my-water-rule",
+  "version": "0.1.0",
+  "private": true,
+  "description": "my_waterRule modular monolith monorepo",
+  "packageManager": "pnpm@11.1.2",
+  "scripts": {
+    "dev": "pnpm --filter @my-water-rule/shared build && pnpm --parallel --filter @my-water-rule/api --filter @my-water-rule/web dev",
+    "dev:web": "pnpm --filter @my-water-rule/shared build && pnpm --filter @my-water-rule/web dev",
+    "dev:api": "pnpm --filter @my-water-rule/shared build && pnpm --filter @my-water-rule/api dev",
+    "build": "pnpm --filter @my-water-rule/shared build && pnpm --filter @my-water-rule/api build && pnpm --filter @my-water-rule/web build",
+    "build:web": "pnpm --filter @my-water-rule/shared build && pnpm --filter @my-water-rule/web build",
+    "build:api": "pnpm --filter @my-water-rule/shared build && pnpm --filter @my-water-rule/api build",
+    "build:shared": "pnpm --filter @my-water-rule/shared build",
+    "start:web": "pnpm --filter @my-water-rule/web start",
+    "start:api": "pnpm --filter @my-water-rule/api start",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm --filter @my-water-rule/shared build && pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.25.0",
+    "eslint": "^9.25.0",
+    "eslint-config-prettier": "^10.1.2",
+    "globals": "^16.0.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.30.1"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}
